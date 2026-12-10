@@ -37,7 +37,7 @@ export async function POST(request){
     }
     await ConnectDB()
     const number = await Counter.findOneAndUpdate({name:"linkCounter"}, {$inc:{currentCount: 1}}, {upsert: true, new:true})
-    const code =  convertToBase62(number.currentCount + 20)
+    const code =  convertToBase62(number.currentCount + 70)
     const shorturl = await Link.create({
       url : url,
       code : code
