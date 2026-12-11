@@ -6,6 +6,7 @@ export default function Home() {
   const[url, setUrl] = useState("")
   const [Loading, setLoading] =  useState(false)
   const [shortCode, setShortCode] = useState(null)
+  const [isCopied, setIsCopied] = useState(false)
 
   const createShortURL = async(url) => {
     try{
@@ -26,6 +27,14 @@ export default function Home() {
       console.error("Copy failed:", err);
     }
   };
+
+  const timer = () => {
+    setIsCopied(true);
+    setTimeout(() => {
+      setIsCopied(false)
+    }, 3000)
+
+  }
 
   return (
     <div className="flex justify-center items-center w-full flex-col min-h-screen">
@@ -48,8 +57,11 @@ export default function Home() {
         </div>
         { shortCode && <div className="flex gap-5 items-center justify-center m-auto w-full p-3">
           <button className="border p-2 min-w-80 h-12 rounded-sm">{shortCode}</button>
-          <button className="bg-blue-600 text-lg h-12 rounded-lg text-white w-40" onClick={() => handleCopy()}>Copy</button>
+          <button className="bg-blue-600 text-lg h-12 rounded-lg text-white w-40" onClick={() => {
+            handleCopy();
+            timer();}}>Copy</button>
         </div>}
+        {isCopied && <p className="p-2 flex items-center justify-center w-full">Copied!!</p>}
       </div>
     </div>
   );
