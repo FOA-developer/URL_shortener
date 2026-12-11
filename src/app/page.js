@@ -53,7 +53,7 @@ export default function Home() {
              onClick={() => {
               createShortURL(url)
              }}>
-              {Loading ? "Shortening" : "Shorten"}</button>
+              {Loading ? "Shortening...." : "Shorten"}</button>
         </div>
         { shortCode && <div className="flex gap-5 items-center justify-center m-auto w-full p-3">
           <button className="border p-2 min-w-80 h-12 rounded-sm">{shortCode}</button>
