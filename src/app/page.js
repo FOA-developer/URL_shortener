@@ -48,8 +48,11 @@ export default function Home() {
           onChange={(e) => {
             setUrl(e.target.value)
           }}
+          onClick={() => {
+            setShortCode(null)
+          }}
           value={url}/>
-          <button className={`rounded-lg ${ Loading ? 'blue-400' : 'bg-blue-600'} text-white text-2xl h-14 min-w-40 p-3`}
+          <button className={`rounded-lg ${ Loading ? 'blue-400 text-black' : 'bg-blue-600 text-white'}  text-2xl h-14 min-w-40 p-3`}
              onClick={() => {
               createShortURL(url)
              }}>
